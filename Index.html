@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>José Carlos Rodrigues S. Filho · Lany Stange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9b37a;
+      --gold-soft: #e8d9a8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(1200px 700px at 50% -10%, #2a2d33 0%, transparent 55%),
+        radial-gradient(800px 500px at 80% 110%, #1a1c20 0%, transparent 50%),
+        #08090b;
+      color: #ece8df;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 32px 16px 48px;
+    }
+
+    .hint {
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: #8a8376;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fade 1.4s 0.4s ease forwards;
+    }
+
+    @keyframes fade { to { opacity: 1; } }
+
+    .stage {
+      perspective: 1800px;
+      width: min(92vw, 420px);
+    }
+
+    .book {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 5 / 7.15;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      transition: transform 0.6s ease;
+    }
+
+    .book:hover { transform: translateY(-6px); }
+    .book.open:hover { transform: none; }
+
+    .cover, .inside {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 4px 14px 14px 4px;
+      overflow: hidden;
+    }
+
+    .cover {
+      transform-origin: left center;
+      transition: transform 1.35s cubic-bezier(0.77, 0, 0.18, 1);
+      z-index: 3;
+      box-shadow:
+        18px 22px 50px rgba(0,0,0,0.55),
+        inset 0 0 0 1px rgba(255,255,255,0.18),
+        inset 8px 0 18px rgba(255,255,255,0.08);
+      background:
+        linear-gradient(105deg,
+          #6e757d 0%,
+          #aeb6be 12%,
+          #eef1f4 22%,
+          #9aa3ab 34%,
+          #d7dde3 42%,
+          #cfd5db 52%,
+          #7e868e 55%,
+          #f2f4f6 68%,
+          #b4bcc4 80%,
+          #8b939b 100%);
+      background-size: 220% 100%;
+      animation: metalShift 9s ease-in-out infinite;
+    }
+
+    @keyframes metalShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          92deg,
+          transparent 0 2px,
+          rgba(255,255,255,0.035) 2px 3px
+        ),
+        linear-gradient(180deg, rgba(255,255,255,0.18), transparent 28%, rgba(0,0,0,0.18));
+      pointer-events: none;
+    }
+
+    .cover-frame {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: inset 0 0 0 6px rgba(40,44,48,0.18);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .cover-frame::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 179, 122, 0.35);
+    }
+
+    .book.open .cover {
+      transform: rotateY(-158deg);
+      box-shadow: -8px 18px 40px rgba(0,0,0,0.35);
+    }
+
+    .emboss {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+      padding: 36px 26px 32px;
+    }
+
+    .name-block {
+      text-align: center;
+      margin-top: 8px;
+      transform-style: preserve-3d;
+      animation: nameFloat 5.5s ease-in-out infinite;
+    }
+
+    @keyframes nameFloat {
+      0%, 100% { transform: translateY(0) rotateX(10deg); }
+      50% { transform: translateY(-4px) rotateX(16deg); }
+    }
+
+    .name-3d {
+      font-family: Cinzel, serif;
+      font-weight: 600;
+      font-size: clamp(15px, 4.1vw, 18.5px);
+      line-height: 1.28;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f4f6f8;
+      background: linear-gradient(185deg, #ffffff 0%, #dfe4e8 28%, #8d959d 52%, #f7f8fa 78%, #b4bcc3 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 1px 0 rgba(255,255,255,0.95))
+        drop-shadow(0 -1px 0 rgba(30,32,36,0.35))
+        drop-shadow(1px 2px 0 #6a7178)
+        drop-shadow(2px 4px 0 #4d545b)
+        drop-shadow(3px 7px 10px rgba(0,0,0,0.38));
+    }
+
+    .oab {
+      margin-top: 10px;
+      font-family: Inter, sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(28, 30, 34, 0.55);
+      font-weight: 500;
+    }
+
+    .mono {
+      width: min(48%, 168px);
+      margin: auto 0 6px;
+      filter:
+        drop-shadow(0 1px 0 rgba(255,255,255,0.85))
+        drop-shadow(0 -1px 0 rgba(20,22,24,0.45))
+        drop-shadow(3px 6px 8px rgba(0,0,0,0.28));
+    }
+
+    .mono path {
+      fill: url(#silverFill);
+      stroke: rgba(255,255,255,0.35);
+      stroke-width: 1.2;
+    }
+
+    .wordmark {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .wordmark h2 {
+      font-family: Cinzel, serif;
+      font-weight: 500;
+      font-size: clamp(12px, 3.4vw, 15px);
+      letter-spacing: 0.36em;
+      color: transparent;
+      background: linear-gradient(180deg, #f7f8fa 0%, #9aa2aa 48%, #eceff2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .wordmark span {
+      display: block;
+      margin-top: 6px;
+      font-family: Cinzel, serif;
+      font-size: 10px;
+      letter-spacing: 0.48em;
+      color: rgba(40, 42, 46, 0.5);
+      text-transform: uppercase;
+    }
+
+    /* ——— INTERIOR ——— */
+    .inside {
+      background:
+        radial-gradient(circle at 20% 0%, #2a241c 0%, transparent 40%),
+        linear-gradient(165deg, #161410 0%, #0d0c0a 55%, #14110d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      padding: 36px 28px 28px;
+      text-align: center;
+      box-shadow: inset 0 0 80px rgba(0,0,0,0.45);
+    }
+
+    .inside::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(201,179,122,0.28);
+      pointer-events: none;
+    }
+
+    .kicker {
+      font-family: Inter, sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .inside h3 {
+      font-family: Cinzel, serif;
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0.1em;
+      color: #f3efe4;
+      margin-bottom: 8px;
+    }
+
+    .tribute {
+      font-size: 16px;
+      line-height: 1.45;
+      color: #c9c2b4;
+      font-style: italic;
+      margin-bottom: 18px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .links a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-decoration: none;
+      padding: 9px 10px;
+      border: 1px solid rgba(201,179,122,0.28);
+      background: rgba(255,255,255,0.03);
+      color: #efe8d8;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    }
+
+    .links a:hover {
+      background: rgba(201,179,122,0.1);
+      border-color: rgba(201,179,122,0.55);
+      transform: translateY(-1px);
+    }
+
+    .links small {
+      font-family: Inter, sans-serif;
+      font-size: 8px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .links strong {
+      font-family: Inter, sans-serif;
+      font-weight: 400;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+    }
+
+    .close-note {
+      margin-top: 14px;
+      font-family: Inter, sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #6a6458;
+    }
+
+    .spark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 12% 20%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 78% 30%, rgba(255,255,255,0.22), transparent),
+        radial-gradient(1.5px 1.5px at 40% 80%, rgba(255,255,255,0.18), transparent),
+        radial-gradient(1px 1px at 88% 72%, rgba(255,255,255,0.2), transparent);
+    }
+  </style>
+</head>
+<body>
+  <div class="spark"></div>
+  <p class="hint">Toque na capa para abrir</p>
+
+  <div class="stage">
+    <article class="book" id="book" role="button" tabindex="0" aria-label="Abrir cartão de José Carlos Rodrigues S. Filho">
+      <div class="inside">
+        <div class="kicker">Lany Stange · Advocacia</div>
+        <h3>Escritório &amp; contato</h3>
+        <p class="tribute">Clique nos dados para ligar, escrever ou localizar.</p>
+        <div class="links" id="links">
+          <a href="https://wa.me/5515997480480" target="_blank" rel="noopener">
+            <small>WhatsApp</small>
+            <strong>(15) 99748-0480</strong>
+          </a>
+          <a href="mailto:contato@lanystange.adv.br">
+            <small>E-mail</small>
+            <strong>contato@lanystange.adv.br</strong>
+          </a>
+          <a href="https://lanystange.adv.br" target="_blank" rel="noopener">
+            <small>Site</small>
+            <strong>lanystange.adv.br</strong>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Rua+Major+Queiroz+480+Centro+Itarar%C3%A9+SP" target="_blank" rel="noopener">
+            <small>Endereço</small>
+            <strong>Rua Major Queiroz, 480 · Centro · Itararé/SP</strong>
+          </a>
+        </div>
+        <p class="close-note">Toque fora dos links para fechar</p>
+      </div>
+
+      <div class="cover">
+        <div class="cover-frame"></div>
+        <div class="emboss">
+          <div class="name-block">
+            <div class="name-3d">José Carlos<br />Rodrigues S. Filho</div>
+            <div class="oab">Advogado · OAB/SP 323.722</div>
+          </div>
+
+          <svg class="mono" viewBox="0 0 220 168" role="img" aria-label="Monograma LS">
+            <defs>
+              <linearGradient id="silverFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8fafb"/>
+                <stop offset="28%" stop-color="#b8c0c8"/>
+                <stop offset="48%" stop-color="#6f777f"/>
+                <stop offset="70%" stop-color="#e6eaee"/>
+                <stop offset="100%" stop-color="#9aa3ab"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 14h38v108H92v32H18V14z"/>
+            <path d="M118 14h84v38h-46v18h46v70H118V102h46V84h-46V14z"/>
+            <path d="M202 140v14h-38v-14h38z"/>
+          </svg>
+
+          <div class="wordmark">
+            <h2>LANY STANGE</h2>
+            <span>Advocacia</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const book = document.getElementById("book");
+    const toggle = () => book.classList.toggle("open");
+    book.addEventListener("click", toggle);
+    book.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle();
+      }
+    });
+    document.getElementById("links").addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+  </script>
+</body>
+</html>
